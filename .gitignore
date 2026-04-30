@@ -1,47 +1,43 @@
 ```
 # Build artifacts
+build/
+dist/
 *.o
 *.obj
 *.a
 *.so
 *.dll
 *.exe
-build/
-dist/
+*.out
 
 # Dependencies
+node_modules/
 venv/
 .venv/
 __pycache__/
 *.egg-info/
 
-# CMake
-CMakeFiles/
-cmake-build-*/
-Makefile
-*.cmake
-
-# Logs and temp files
-*.log
-*.tmp
+# IDE and editor files
+.vscode/
+.idea/
 *.swp
+*.swo
+*.tmp
+
+# Logs
+*.log
 
 # Environment
 .env
 .env.local
 *.env.*
 
-# Editors
-.vscode/
-.idea/
-
-# Coverage
-.coverage
+# Coverage reports
 coverage/
 htmlcov/
+.coverage
 
-# Python specific
-*.pyc
-*.pyo
-*.pyd
+# OS files
+.DS_Store
+Thumbs.db
 ```
