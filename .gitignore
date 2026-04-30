@@ -1,0 +1,71 @@
+```
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.ENV
+.ENV.*
+.egg-info/
+*.egg-info/
+
+# Build artifacts
+*.so
+*.dylib
+*.dll
+*.o
+*.obj
+*.a
+*.lib
+
+# Distribution / packaging
+dist/
+build/
+*.tar.gz
+*.whl
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Pytest
+.pytest_cache/
+.coverage
+coverage/
+
+# Audio files
+*.wav
+
+# C/C++
+*.i
+*.ii
+*.s
+*.su
+*.s~
+*.S
+*.h.gch
+*.h~
+*.c.o
+*.c.d
+*.cxx.o
+*.cxx.d
+
+# Development tools
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*.log
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+```
