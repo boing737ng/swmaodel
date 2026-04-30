@@ -1,115 +1,71 @@
-// C++ main с использованием pybind11 для Python bindings
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
-#include <pybind11/numpy.h>
-
-#include "chainsaw_engine.h"
-#include "tube_amplifier.h"
-#include "digital_processor.h"
 #include "audio_engine.h"
 
 namespace py = pybind11;
 
 PYBIND11_MODULE(chainsaw_cpp, m) {
-    m.doc() = "ChainSaw Sound Simulator - C++ Backend";
-    
-    // ChainsawEngine
-    py::class_<chainsaw::ChainsawEngine>(m, "ChainsawEngine")
-        .def(py::init<double>(), py::arg("sample_rate") = 192000.0)
-        .def("set_param", &chainsaw::ChainsawEngine::setParams)
-        .def("get_params", &chainsaw::ChainsawEngine::getParams)
-        .def("set_throttle", &chainsaw::ChainsawEngine::setThrottle)
-        .def("get_current_rpm", &chainsaw::ChainsawEngine::getCurrentRPM)
-        .def("process", &chainsaw::ChainsawEngine::process)
-        .def("reset", &chainsaw::ChainsawEngine::reset);
-    
-    // EngineParams
-    py::class_<chainsaw::ChainsawEngine::EngineParams>(m, "EngineParams")
+    // ChainsawParams
+    py::class_<ChainsawParams>(m, "ChainsawParams")
         .def(py::init<>())
-        .def_readwrite("displacement", &chainsaw::ChainsawEngine::EngineParams::displacement)
-        .def_readwrite("bore", &chainsaw::ChainsawEngine::EngineParams::bore)
-        .def_readwrite("stroke", &chainsaw::ChainsawEngine::EngineParams::stroke)
-        .def_readwrite("compression_ratio", &chainsaw::ChainsawEngine::EngineParams::compressionRatio)
-        .def_readwrite("max_rpm", &chainsaw::ChainsawEngine::EngineParams::maxRPM)
-        .def_readwrite("idle_rpm", &chainsaw::ChainsawEngine::EngineParams::idleRPM)
-        .def_readwrite("num_cylinders", &chainsaw::ChainsawEngine::EngineParams::numCylinders)
-        .def_readwrite("exhaust_port_timing", &chainsaw::ChainsawEngine::EngineParams::exhaustPortTiming)
-        .def_readwrite("transfer_port_timing", &chainsaw::ChainsawEngine::EngineParams::transferPortTiming)
-        .def_readwrite("spark_timing", &chainsaw::ChainsawEngine::EngineParams::sparkTiming)
-        .def_readwrite("fuel_octane", &chainsaw::ChainsawEngine::EngineParams::fuelOctane)
-        .def_readwrite("oil_ratio", &chainsaw::ChainsawEngine::EngineParams::oilRatio)
-        .def_readwrite("crankcase_volume", &chainsaw::ChainsawEngine::EngineParams::crankcaseVolume)
-        .def_readwrite("reed_valve_stiffness", &chainsaw::ChainsawEngine::EngineParams::reedValveStiffness)
-        .def_readwrite("muffler_volume", &chainsaw::ChainsawEngine::EngineParams::mufflerVolume);
-    
-    // TubeAmplifier
-    py::class_<chainsaw::TubeAmplifier>(m, "TubeAmplifier")
-        .def(py::init<double>(), py::arg("sample_rate") = 192000.0)
-        .def("set_param", &chainsaw::TubeAmplifier::setParams)
-        .def("get_params", &chainsaw::TubeAmplifier::getParams)
-        .def("process", &chainsaw::TubeAmplifier::process)
-        .def("process_cascade", &chainsaw::TubeAmplifier::processCascade, 
-             py::arg("input"), py::arg("stages") = 2)
-        .def("reset", &chainsaw::TubeAmplifier::reset);
-    
+        .def_readwrite("displacement_cc", &ChainsawParams::displacement_cc)
+        .def_readwrite("bore_mm", &ChainsawParams::bore_mm)
+        .def_readwrite("stroke_mm", &ChainsawParams::stroke_mm)
+        .def_readwrite("compression_ratio", &ChainsawParams::compression_ratio)
+        .def_readwrite("max_rpm", &ChainsawParams::max_rpm)
+        .def_readwrite("idle_rpm", &ChainsawParams::idle_rpm)
+        .def_readwrite("exhaust_port_duration", &ChainsawParams::exhaust_port_duration)
+        .def_readwrite("transfer_port_duration", &ChainsawParams::transfer_port_duration)
+        .def_readwrite("ignition_timing", &ChainsawParams::ignition_timing)
+        .def_readwrite("octane_rating", &ChainsawParams::octane_rating)
+        .def_readwrite("oil_ratio", &ChainsawParams::oil_ratio)
+        .def_readwrite("crankcase_volume_cc", &ChainsawParams::crankcase_volume_cc)
+        .def_readwrite("valve_spring_stiffness", &ChainsawParams::valve_spring_stiffness)
+        .def_readwrite("muffler_volume_cc", &ChainsawParams::muffler_volume_cc)
+        .def_readwrite("chain_tension", &ChainsawParams::chain_tension)
+        .def_readwrite("bar_length_mm", &ChainsawParams::bar_length_mm);
+
     // TubeParams
-    py::class_<chainsaw::TubeAmplifier::TubeParams>(m, "TubeParams")
+    py::class_<TubeParams>(m, "TubeParams")
         .def(py::init<>())
-        .def_readwrite("mu", &chainsaw::TubeAmplifier::TubeParams::mu)
-        .def_readwrite("rp", &chainsaw::TubeAmplifier::TubeParams::rp)
-        .def_readwrite("transconductance", &chainsaw::TubeAmplifier::TubeParams::transconductance)
-        .def_readwrite("heater_voltage", &chainsaw::TubeAmplifier::TubeParams::heaterVoltage)
-        .def_readwrite("plate_voltage", &chainsaw::TubeAmplifier::TubeParams::plateVoltage)
-        .def_readwrite("grid_bias", &chainsaw::TubeAmplifier::TubeParams::gridBias)
-        .def_readwrite("cathode_resistor", &chainsaw::TubeAmplifier::TubeParams::cathodeResistor)
-        .def_readwrite("plate_resistor", &chainsaw::TubeAmplifier::TubeParams::plateResistor)
-        .def_readwrite("grid_resistor", &chainsaw::TubeAmplifier::TubeParams::gridResistor)
-        .def_readwrite("input_capacitance", &chainsaw::TubeAmplifier::TubeParams::inputCapacitance)
-        .def_readwrite("output_capacitance", &chainsaw::TubeAmplifier::TubeParams::outputCapacitance)
-        .def_readwrite("interelectrode_capacitance", &chainsaw::TubeAmplifier::TubeParams::interelectrodeCapacitance);
-    
-    // DigitalProcessor
-    py::class_<chainsaw::DigitalProcessor>(m, "DigitalProcessor")
-        .def(py::init<double>(), py::arg("sample_rate") = 192000.0)
-        .def("set_param", &chainsaw::DigitalProcessor::setParams)
-        .def("get_params", &chainsaw::DigitalProcessor::getParams)
-        .def("process", &chainsaw::DigitalProcessor::process)
-        .def("reset", &chainsaw::DigitalProcessor::reset);
-    
-    // ProcessorParams
-    py::class_<chainsaw::DigitalProcessor::ProcessorParams>(m, "ProcessorParams")
+        .def_readwrite("mu", &TubeParams::mu)
+        .def_readwrite("rp", &TubeParams::rp)
+        .def_readwrite("gm", &TubeParams::gm)
+        .def_readwrite("heater_voltage", &TubeParams::heater_voltage)
+        .def_readwrite("plate_voltage", &TubeParams::plate_voltage)
+        .def_readwrite("grid_bias", &TubeParams::grid_bias)
+        .def_readwrite("cathode_resistor", &TubeParams::cathode_resistor)
+        .def_readwrite("plate_resistor", &TubeParams::plate_resistor)
+        .def_readwrite("grid_resistor", &TubeParams::grid_resistor);
+
+    // DigitalParams
+    py::class_<DigitalParams>(m, "DigitalParams")
         .def(py::init<>())
-        .def_readwrite("jpeg_quality", &chainsaw::DigitalProcessor::ProcessorParams::jpegQuality)
-        .def_readwrite("jpeg_block_size", &chainsaw::DigitalProcessor::ProcessorParams::jpegBlockSize)
-        .def_readwrite("bit_depth", &chainsaw::DigitalProcessor::ProcessorParams::bitDepth)
-        .def_readwrite("downsample_factor", &chainsaw::DigitalProcessor::ProcessorParams::downsampleFactor)
-        .def_readwrite("shaping_amount", &chainsaw::DigitalProcessor::ProcessorParams::shapingAmount)
-        .def_readwrite("shaping_type", &chainsaw::DigitalProcessor::ProcessorParams::shapingType)
-        .def_readwrite("ring_mod_freq", &chainsaw::DigitalProcessor::ProcessorParams::ringModFreq)
-        .def_readwrite("ring_mod_depth", &chainsaw::DigitalProcessor::ProcessorParams::ringModDepth)
-        .def_readwrite("enable_jpeg", &chainsaw::DigitalProcessor::ProcessorParams::enableJPEG)
-        .def_readwrite("enable_bitcrush", &chainsaw::DigitalProcessor::ProcessorParams::enableBitcrush)
-        .def_readwrite("enable_downsample", &chainsaw::DigitalProcessor::ProcessorParams::enableDownsample)
-        .def_readwrite("enable_waveshape", &chainsaw::DigitalProcessor::ProcessorParams::enableWaveShape)
-        .def_readwrite("enable_ringmod", &chainsaw::DigitalProcessor::ProcessorParams::enableRingMod);
-    
+        .def_readwrite("jpeg_quality", &DigitalParams::jpeg_quality)
+        .def_readwrite("dct_block_size", &DigitalParams::dct_block_size)
+        .def_readwrite("bit_depth", &DigitalParams::bit_depth)
+        .def_readwrite("sample_rate_reduction", &DigitalParams::sample_rate_reduction)
+        .def_readwrite("waveshaper_type", &DigitalParams::waveshaper_type)
+        .def_readwrite("drive", &DigitalParams::drive)
+        .def_readwrite("ring_mod_freq", &DigitalParams::ring_mod_freq)
+        .def_readwrite("downsample_factor", &DigitalParams::downsample_factor);
+
+    // ThrottlePoint
+    py::class_<ThrottlePoint>(m, "ThrottlePoint")
+        .def(py::init<>())
+        .def_readwrite("time", &ThrottlePoint::time)
+        .def_readwrite("position", &ThrottlePoint::position);
+
     // AudioEngine
-    py::class_<chainsaw::AudioEngine>(m, "AudioEngine")
-        .def(py::init<double>(), py::arg("sample_rate") = 192000.0)
-        .def("set_sample_rate", &chainsaw::AudioEngine::setSampleRate)
-        .def("get_sample_rate", &chainsaw::AudioEngine::getSampleRate)
-        .def("set_engine_params", &chainsaw::AudioEngine::setEngineParams)
-        .def("get_engine_params", &chainsaw::AudioEngine::getEngineParams)
-        .def("set_tube_params", &chainsaw::AudioEngine::setTubeParams)
-        .def("get_tube_params", &chainsaw::AudioEngine::getTubeParams)
-        .def("set_digital_params", &chainsaw::AudioEngine::setDigitalParams)
-        .def("get_digital_params", &chainsaw::AudioEngine::getDigitalParams)
-        .def("set_throttle_curve", &chainsaw::AudioEngine::setThrottleCurve)
-        .def("add_throttle_point", &chainsaw::AudioEngine::addThrottlePoint)
-        .def("clear_throttle_curve", &chainsaw::AudioEngine::clearThrottleCurve)
-        .def("process", &chainsaw::AudioEngine::process)
-        .def("generate", &chainsaw::AudioEngine::generate)
-        .def("export_wav", &chainsaw::AudioEngine::exportWAV)
-        .def("export_mp3", &chainsaw::AudioEngine::exportMP3)
-        .def("reset", &chainsaw::AudioEngine::reset);
+    py::class_<AudioEngine>(m, "AudioEngine")
+        .def(py::init<>())
+        .def("set_chainsaw_params", &AudioEngine::setChainsawParams)
+        .def("set_tube_params", &AudioEngine::setTubeParams)
+        .def("set_digital_params", &AudioEngine::setDigitalParams)
+        .def("set_throttle_curve", &AudioEngine::setThrottleCurve)
+        .def("generate_audio", &AudioEngine::generateAudio)
+        .def("export_to_wav", &AudioEngine::exportToWAV)
+        .def("export_to_mp3", &AudioEngine::exportToMP3)
+        .def("get_sample_rate", &AudioEngine::getSampleRate)
+        .def("reset", &AudioEngine::reset);
 }
