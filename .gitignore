@@ -1,71 +1,47 @@
 ```
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-env/
-venv/
-.venv/
-.ENV
-.ENV.*
-.egg-info/
-*.egg-info/
-
 # Build artifacts
-*.so
-*.dylib
-*.dll
 *.o
 *.obj
 *.a
-*.lib
-
-# Distribution / packaging
-dist/
+*.so
+*.dll
+*.exe
 build/
-*.tar.gz
-*.whl
-pip-log.txt
-pip-delete-this-directory.txt
+dist/
 
-# Pytest
-.pytest_cache/
-.coverage
-coverage/
+# Dependencies
+venv/
+.venv/
+__pycache__/
+*.egg-info/
 
-# Audio files
-*.wav
+# CMake
+CMakeFiles/
+cmake-build-*/
+Makefile
+*.cmake
 
-# C/C++
-*.i
-*.ii
-*.s
-*.su
-*.s~
-*.S
-*.h.gch
-*.h~
-*.c.o
-*.c.d
-*.cxx.o
-*.cxx.d
+# Logs and temp files
+*.log
+*.tmp
+*.swp
 
-# Development tools
+# Environment
+.env
+.env.local
+*.env.*
+
+# Editors
 .vscode/
 .idea/
-*.swp
-*.swo
-*.tmp
-*.log
 
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
+# Coverage
+.coverage
+coverage/
+htmlcov/
+
+# Python specific
+*.pyc
+*.pyo
+*.pyd
 ```
